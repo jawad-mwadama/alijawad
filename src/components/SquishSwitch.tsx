@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, {
   useEffect,
@@ -7,9 +7,17 @@ import React, {
   useState,
   type CSSProperties,
   type KeyboardEvent,
-  type PointerEvent
-} from 'react';
-import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from 'motion/react';
+  type PointerEvent,
+} from "react";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "motion/react";
 export interface SquishSwitchProps {
   checked?: boolean;
   defaultChecked?: boolean;
@@ -41,7 +49,8 @@ interface Grip {
   slop: number;
 }
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
 const FLOW_SPRING = { stiffness: 320, damping: 40, mass: 0.6 };
 const SWELL_SPRING = { stiffness: 520, damping: 34, mass: 0.6 };
@@ -53,12 +62,12 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
   checked,
   defaultChecked = false,
   onChange,
-  label = '',
+  label = "",
   disabled = false,
-  trackColor = '#252528',
-  trackOnColor = '#f5f5f5',
-  thumbColor = '',
-  thumbOnColor = '',
+  trackColor = "#252528",
+  trackOnColor = "#f5f5f5",
+  thumbColor = "",
+  thumbOnColor = "",
   width = 76,
   height = 38,
   radius = 19,
@@ -67,8 +76,8 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
   hoverScale = 1.035,
   colorDuration = 320,
   ariaLabel,
-  className = '',
-  id
+  className = "",
+  id,
 }) => {
   const reduce = useReducedMotion();
   const inset = Math.max(3, Math.round(height * 0.11));
@@ -95,9 +104,16 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
   const flow = useSpring(useVelocity(x), FLOW_SPRING);
   const swell = useSpring(1, SWELL_SPRING);
   const gain = reduce ? 0 : clamp(stretch, 0, 100) / 100;
-  const stretchOf = (v: number) => 1 + Math.min(MAX_STRETCH, Math.abs(v) / STRETCH_SPEED) * gain;
-  const scaleX = useTransform([flow, swell], ([v, h]: number[]) => stretchOf(v) * h);
-  const scaleY = useTransform([flow, swell], ([v, h]: number[]) => h / stretchOf(v));
+  const stretchOf = (v: number) =>
+    1 + Math.min(MAX_STRETCH, Math.abs(v) / STRETCH_SPEED) * gain;
+  const scaleX = useTransform(
+    [flow, swell],
+    ([v, h]: number[]) => stretchOf(v) * h,
+  );
+  const scaleY = useTransform(
+    [flow, swell],
+    ([v, h]: number[]) => h / stretchOf(v),
+  );
 
   const commit = (next: boolean) => {
     if (next === onRef.current) return;
@@ -114,12 +130,12 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
       return undefined;
     }
     const controls = animate(x, target, {
-      type: 'spring',
+      type: "spring",
       stiffness: 320 - (50 - clamp(speed, 0, 100)) * 3.2,
       damping: 29,
       mass: 0.9,
       restDelta: 0.001,
-      restSpeed: 0.01
+      restSpeed: 0.01,
     });
     return () => controls.stop();
   }, [on, dragging, min, max, speed, reduce, x]);
@@ -139,7 +155,7 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
       moved: false,
       startX: e.clientX,
       onAtPress: onRef.current,
-      slop: e.pointerType === 'touch' ? TAP_SLOP.coarse : TAP_SLOP.fine
+      slop: e.pointerType === "touch" ? TAP_SLOP.coarse : TAP_SLOP.fine,
     };
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -157,7 +173,10 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
     x.set(nx);
     commit(nx > mid);
   };
-  const up = (e: { pointerId: number; currentTarget: HTMLButtonElement }, cancelled: boolean) => {
+  const up = (
+    e: { pointerId: number; currentTarget: HTMLButtonElement },
+    cancelled: boolean,
+  ) => {
     const g = grip.current;
     if (!g || g.id !== e.pointerId) return;
     grip.current = null;
@@ -170,7 +189,7 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
     setTimeout(() => {
       skipClick.current = false;
     }, 0);
-    swell.set(!reduce && trackRef.current?.matches(':hover') ? hoverScale : 1);
+    swell.set(!reduce && trackRef.current?.matches(":hover") ? hoverScale : 1);
     setDragging(false);
   };
   const click = () => {
@@ -182,54 +201,62 @@ const SquishSwitch: React.FC<SquishSwitchProps> = ({
   };
 
   return (
-    <span className={`inline-flex items-center gap-3 text-[15px] font-medium tracking-[-0.02em] ${className}`}>
+    <span
+      className={`inline-flex items-center gap-3 text-[15px] font-medium tracking-[-0.02em] ${className}`}
+    >
       <button
         id={buttonId}
         type="button"
         role="switch"
         aria-checked={on}
         aria-disabled={disabled || undefined}
-        aria-label={ariaLabel ?? (label ? undefined : 'Toggle')}
+        aria-label={ariaLabel ?? (label ? undefined : "Toggle")}
         disabled={disabled}
-        className="group relative m-0 inline-block cursor-pointer touch-pan-y border-0 bg-transparent p-0 outline-none select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] after:absolute after:-inset-2 after:content-[''] data-[held]:cursor-grabbing aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
-        data-on={on ? '' : undefined}
-        data-held={dragging ? '' : undefined}
+        className="group relative m-0 inline-block cursor-pointer touch-pan-y border-0 bg-transparent p-0 outline-none select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] after:absolute after:-inset-2 after:content-[''] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-held:cursor-grabbing"
+        data-on={on ? "" : undefined}
+        data-held={dragging ? "" : undefined}
         style={
           {
-            '--ss-w': `${width}px`,
-            '--ss-h': `${height}px`,
-            '--ss-inset': `${inset}px`,
-            '--ss-thumb': `${thumb}px`,
-            '--ss-r': `${trackRadius}px`,
-            '--ss-thumb-r': `${thumbRadius}px`,
-            '--ss-track': trackColor,
-            '--ss-track-on': trackOnColor,
-            '--ss-thumb-color': thumbColor || `color-mix(in srgb, ${trackOnColor} 65%, ${trackColor})`,
-            '--ss-thumb-on': thumbOnColor || trackColor,
-            '--ss-fade': `${colorDuration}ms`
+            "--ss-w": `${width}px`,
+            "--ss-h": `${height}px`,
+            "--ss-inset": `${inset}px`,
+            "--ss-thumb": `${thumb}px`,
+            "--ss-r": `${trackRadius}px`,
+            "--ss-thumb-r": `${thumbRadius}px`,
+            "--ss-track": trackColor,
+            "--ss-track-on": trackOnColor,
+            "--ss-thumb-color":
+              thumbColor ||
+              `color-mix(in srgb, ${trackOnColor} 65%, ${trackColor})`,
+            "--ss-thumb-on": thumbOnColor || trackColor,
+            "--ss-fade": `${colorDuration}ms`,
           } as CSSProperties
         }
         onPointerDown={down}
         onPointerMove={move}
-        onPointerUp={e => up(e, false)}
-        onPointerCancel={e => up(e, true)}
-        onLostPointerCapture={e => up(e, true)}
+        onPointerUp={(e) => up(e, false)}
+        onPointerCancel={(e) => up(e, true)}
+        onLostPointerCapture={(e) => up(e, true)}
         onPointerEnter={(e: PointerEvent<HTMLButtonElement>) => {
-          if (e.pointerType === 'mouse' && !disabled && !reduce) swell.set(hoverScale);
+          if (e.pointerType === "mouse" && !disabled && !reduce)
+            swell.set(hoverScale);
         }}
         onPointerLeave={() => swell.set(1)}
         onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {
-          if (e.key === 'Escape' && grip.current)
-            up({ pointerId: grip.current.id, currentTarget: e.currentTarget }, true);
+          if (e.key === "Escape" && grip.current)
+            up(
+              { pointerId: grip.current.id, currentTarget: e.currentTarget },
+              true,
+            );
         }}
         onClick={click}
       >
         <span
           ref={trackRef}
-          className="relative block [width:var(--ss-w)] [height:var(--ss-h)] [border-radius:var(--ss-r)] [background:var(--ss-track)] [box-shadow:inset_0_1px_3px_rgb(0_0_0_/_16%),_inset_0_0_0_1px_light-dark(color-mix(in_srgb,_var(--ss-track-on)_8%,_transparent),transparent)] group-focus-visible:[outline:1.5px_solid_color-mix(in_srgb,var(--ss-track-on)_50%,transparent)] group-focus-visible:outline-offset-[3px] [transition:background-color_var(--ss-fade)_ease] group-data-[on]:[background:var(--ss-track-on)] motion-reduce:[transition-duration:1ms]"
+          className="relative block [height:var(--ss-h)] [width:var(--ss-w)] [border-radius:var(--ss-r)] [box-shadow:inset_0_1px_3px_rgb(0_0_0_/_16%),_inset_0_0_0_1px_light-dark(color-mix(in_srgb,_var(--ss-track-on)_8%,_transparent),transparent)] [background:var(--ss-track)] [transition:background-color_var(--ss-fade)_ease] group-focus-visible:[outline:1.5px_solid_color-mix(in_srgb,var(--ss-track-on)_50%,transparent)] group-focus-visible:outline-offset-[3px] group-data-[on]:[background:var(--ss-track-on)] motion-reduce:[transition-duration:1ms]"
         >
           <motion.span
-            className="absolute left-0 [top:var(--ss-inset)] [width:var(--ss-thumb)] [height:var(--ss-thumb)] [border-radius:var(--ss-thumb-r)] [background:var(--ss-thumb-color)] [box-shadow:inset_0_1px_0_light-dark(rgb(255_255_255_/_28%),transparent),_0_0_0_1px_light-dark(rgb(0_0_0_/_7%),transparent),_0_1px_2px_rgb(0_0_0_/_14%),_0_3px_6px_-2px_rgb(0_0_0_/_25%)] [transition:background-color_var(--ss-fade)_ease] group-data-[on]:[background:var(--ss-thumb-on)] motion-reduce:[transition-duration:1ms]"
+            className="absolute [top:var(--ss-inset)] left-0 [height:var(--ss-thumb)] [width:var(--ss-thumb)] [border-radius:var(--ss-thumb-r)] [box-shadow:inset_0_1px_0_light-dark(rgb(255_255_255_/_28%),transparent),_0_0_0_1px_light-dark(rgb(0_0_0_/_7%),transparent),_0_1px_2px_rgb(0_0_0_/_14%),_0_3px_6px_-2px_rgb(0_0_0_/_25%)] [background:var(--ss-thumb-color)] [transition:background-color_var(--ss-fade)_ease] group-data-[on]:[background:var(--ss-thumb-on)] motion-reduce:[transition-duration:1ms]"
             aria-hidden="true"
             style={{ x, scaleX, scaleY }}
           />
