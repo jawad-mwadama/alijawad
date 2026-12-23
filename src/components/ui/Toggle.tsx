@@ -10,7 +10,7 @@ export default function Toggle() {
     <div className="relative">
       <div className="absolute -right-1 flex items-center gap-3 p-6">
         <span>
-          <LuSunMedium className="size-5" />
+          <LuSunMedium className="size-4" />
         </span>
         <SquishSwitch
           checked={airplane}
@@ -18,8 +18,8 @@ export default function Toggle() {
           label=""
           trackColor="#252528"
           trackOnColor="#f5f5f5"
-          width={76}
-          height={38}
+          width={49}
+          height={20}
           radius={19}
           speed={50}
           stretch={36}
@@ -30,7 +30,7 @@ export default function Toggle() {
           thumbOnColor="#252528"
         />
         <span>
-          <LuMoon className="size-5" />
+          <LuMoon className="size-4" />
         </span>
       </div>
     </div>
