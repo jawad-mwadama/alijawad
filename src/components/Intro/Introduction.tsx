@@ -1,6 +1,6 @@
 export default function Introduction() {
   return (
-    <div className="max-w-xl md:max-w-2xl">
+    <div className="m-10 max-w-xl md:m-38 md:max-w-2xl">
       <h1 className="text-2xl font-bold md:text-4xl">
         Hello! <span className="px-2">👋🏾</span>
       </h1>
