@@ -1,5 +1,6 @@
 import Background from "../components/BackgroundDescription/BackgroundDescription";
-import Introduction from "../components/Intro/Introduction";
+import Introduction from "../components/Introduction/Introduction";
+import Skills from "../components/Skills/Skills";
 
 export default function Layout() {
   return (
@@ -7,6 +8,7 @@ export default function Layout() {
       <section>
         <Introduction />
         <Background />
+        <Skills />
       </section>
     </main>
   );

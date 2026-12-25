@@ -1,6 +1,6 @@
 export default function Introduction() {
   return (
-    <div className="m-6 md:m-17 lg:m-38">
+    <section className="m-6 md:m-17 lg:m-38">
       <h1 className="mt-12 text-2xl font-bold md:text-4xl">
         Hello! <span className="px-2">👋🏾</span>
       </h1>
@@ -22,6 +22,6 @@ export default function Introduction() {
           <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-blue-400 transition-all duration-300 group-hover:w-full" />
         </a>
       </p>
-    </div>
+    </section>
   );
 }
