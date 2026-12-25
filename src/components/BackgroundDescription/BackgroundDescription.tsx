@@ -7,7 +7,7 @@ export default function Background() {
         </h3>
 
         <div className="flex flex-col">
-          <p className="mt-4 font-light text-zinc-400">
+          <p className="font-light text-zinc-400">
             I'm currently building side projects for the web.
           </p>
           <p className="my-6 font-light text-zinc-400">
