@@ -1,6 +1,6 @@
 export default function Introduction() {
   return (
-    <div className="m-10 max-w-xl md:m-38 md:max-w-2xl">
+    <div className="m-10 md:m-38">
       <h1 className="text-2xl font-bold md:text-4xl">
         Hello! <span className="px-2">👋🏾</span>
       </h1>
@@ -14,7 +14,7 @@ export default function Introduction() {
         <span className="inline-block leading-none">👨🏾‍💻</span>.
       </p>
 
-      <p className="text-2xl font-light">
+      <p className="text-md font-light md:text-2xl">
         Get in touch <span className="px-2">👉🏾</span>
         <a
           href="mailto:allymwadama@gmail.com"
