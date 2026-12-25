@@ -8,7 +8,7 @@ export default function Toggle() {
   const [airplane, setAirplane] = useState(false);
   return (
     <div className="relative">
-      <div className="absolute -right-1 flex items-center gap-3 p-6">
+      <div className="absolute -right-1 flex items-center gap-3 p-2 md:p-6">
         <span>
           <LuSunMedium className="size-4" />
         </span>

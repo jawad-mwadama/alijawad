@@ -1,13 +1,13 @@
 export default function Background() {
   return (
-    <div className="m-10 md:m-38">
-      <div className="mx-auto max-w-5xl flex-col items-start justify-between md:flex md:flex-row md:gap-32">
+    <div className="m-6 md:m-17 lg:m-38">
+      <div className="mx-auto mt-12 max-w-5xl flex-col items-start justify-between md:flex md:flex-row md:gap-32">
         <h3 className="font-medium tracking-widest text-digital-blue-400">
           BACKGROUND
         </h3>
 
         <div className="flex flex-col">
-          <p className="font-light text-zinc-400">
+          <p className="mt-4 font-light text-zinc-400">
             I'm currently building side projects for the web.
           </p>
           <p className="my-6 font-light text-zinc-400">

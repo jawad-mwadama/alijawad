@@ -3,11 +3,9 @@ import Layout from "./layout/Layout";
 
 function App() {
   return (
-    <main>
+    <main className="overflow-x-hidden">
       <Toggle />
-      <div className="py-11">
-        <Layout />
-      </div>
+      <Layout />
     </main>
   );
 }

@@ -1,13 +1,13 @@
 export default function Introduction() {
   return (
-    <div className="m-10 md:m-38">
-      <h1 className="text-2xl font-bold md:text-4xl">
+    <div className="m-6 md:m-17 lg:m-38">
+      <h1 className="mt-12 text-2xl font-bold md:text-4xl">
         Hello! <span className="px-2">👋🏾</span>
       </h1>
-      <p className="my-8 text-3xl leading-11 font-light tracking-wide md:my-17 md:text-4xl md:leading-14">
+      <p className="my-8 text-2xl leading-10 font-light tracking-wide md:my-17 md:text-4xl md:leading-14">
         I'm
-        <strong className="px-2 text-4xl font-bold md:text-5xl">Jawad</strong>,
-        a design-minded front-end engineer focused on building beautiful
+        <strong className="px-2 text-2xl font-bold md:text-5xl">Jawad</strong>,
+        a design-minded front-end developer focused on building beautiful
         interfaces & experiences
         <span className="inline-block leading-none">👨🏾‍💻</span>.
       </p>
