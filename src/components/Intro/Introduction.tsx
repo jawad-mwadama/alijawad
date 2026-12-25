@@ -6,10 +6,8 @@ export default function Introduction() {
       </h1>
       <p className="my-8 text-3xl leading-11 font-light tracking-wide md:my-17 md:text-4xl md:leading-14">
         I'm
-        <strong className="px-2 text-4xl font-bold md:text-5xl">
-          Ali Jawad
-        </strong>
-        , a design-minded front-end engineer focused on building beautiful
+        <strong className="px-2 text-4xl font-bold md:text-5xl">Jawad</strong>,
+        a design-minded front-end engineer focused on building beautiful
         interfaces & experiences
         <span className="inline-block leading-none">👨🏾‍💻</span>.
       </p>

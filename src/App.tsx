@@ -5,7 +5,9 @@ function App() {
   return (
     <main>
       <Toggle />
-      <Layout />
+      <div className="py-11">
+        <Layout />
+      </div>
     </main>
   );
 }
