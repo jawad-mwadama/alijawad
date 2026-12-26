@@ -22,7 +22,6 @@ export default function Skills() {
             <ul className="mt-2 space-y-1 font-light text-zinc-400">
               <li>React</li>
               <li>Next.js</li>
-              <li>Node.js</li>
             </ul>
           </div>
 
